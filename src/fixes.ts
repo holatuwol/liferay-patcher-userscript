@@ -93,8 +93,11 @@ function rearrangeColumns() : void {
 
   var accountElement = querySelector('patcherBuildAccountEntryCode');
   if (!accountElement) {
-    var labelElement = <HTMLLabelElement> document.querySelector('label[for="' + ns + 'account-code"]');
-    accountElement = <HTMLElement | null> labelElement.nextSibling;
+    var accountLabelElement = document.querySelector('label[for="' + ns + 'account-code"], label[for="' + ns + 'account"]');
+
+    if (accountLabelElement) {
+      accountElement = <HTMLElement | null> accountLabelElement.nextElementSibling;
+    }
   }
 
   if (!accountElement) {

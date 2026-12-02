@@ -19,7 +19,8 @@ a.included-in-baseline:hover {
 
 textarea[inputcssclass="osb-patcher-input-wide"],
 textarea[maxlength="2000000"] {
-  min-height: 3em;
+  min-height: 10vh;
+  min-width: 60vw;
   height: auto !important;
   field-sizing: content;
 }
@@ -29,10 +30,6 @@ p[inputcssclass="osb-patcher-input-wide"] {
   padding: 4px 6px;
   margin-right: 5px;
   width: 60em;
-}
-
-.osb-patcher-max-height #_1_WAR_osbpatcherportlet_patcherBuildName {
-  height: 5em;
 }
 
 select#_1_WAR_osbpatcherportlet_statusFilter {
