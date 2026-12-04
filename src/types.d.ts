@@ -43,6 +43,7 @@ interface JiraFields {
   versions?: Array<{ name: string }>;
   fixVersions?: Array<{ name: string }>;
   issuelinks?: Array<{ inwardIssue?: { key: string }, outwardIssue?: { key: string } }>;
+  customfield_10563?: string | null;
   customfield_10886?: Array<{ name: string }> | { name?: string };
 }
 
@@ -61,4 +62,5 @@ interface JiraSearchRequest extends XMLHttpRequest {
 
 interface JiraSecurityStatus {
   fixVersions: string[];
+  cves?: string[];
 }
