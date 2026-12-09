@@ -225,6 +225,53 @@ tr.qa-analysis-unneeded {
 .bulk-search-table .label-danger { background-color: #d9534f; }
 .bulk-search-table .label-default { background-color: #777; }
 .bulk-search-table .label-success { background-color: #5cb85c; }
+.bulk-search-table .label-warning { background-color: #f0ad4e; }
+.bulk-search-table .label-conflict { background-color: #c0392b; }
+
+.bulk-search-requested {
+  white-space: nowrap;
+}
+
+.bulk-search-resolution {
+  white-space: nowrap;
+}
+
+/* The selected version already includes the fix, so the bulk hotfix
+   doesn't need it */
+.bulk-search-row-unneeded td {
+  background-color: #f7f7f7;
+  color: #999;
+  opacity: 0.6;
+}
+
+/* Patcher hit a conflict rebasing the fix onto the selected version */
+.bulk-search-row-conflict td {
+  background-color: #fcf0e4;
+}
+
+.bulk-search-row-unmatched td {
+  background-color: #fdf2f2;
+}
+
+.bulk-search-hotfix-tokens {
+  margin-top: 15px;
+}
+
+.bulk-search-hotfix-tokens-heading {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.bulk-search-hotfix-tokens-list {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.bulk-search-hotfix-tokens-none {
+  color: #999;
+  font-family: inherit;
+  font-style: italic;
+}
 
 /* Available on Baselines: one line per release line, with a square for
    each patch level in it */
@@ -298,6 +345,21 @@ a.bulk-search-square:hover {
   color: #777;
   font-size: smaller;
   white-space: nowrap;
+}
+
+/* Print view: the coverage squares (and their legend) don't print well, so
+   leave them out, and keep the row and badge colors */
+@media print {
+  .bulk-search-squares,
+  .bulk-search-legend {
+    display: none !important;
+  }
+
+  .bulk-search-table .label,
+  .bulk-search-table tr td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 
 /* Puts the fix versions or reason on its own line below the badge */
