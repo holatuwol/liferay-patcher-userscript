@@ -536,9 +536,14 @@ function getAvailableBaselinesHTML(
       summary.push(`<span class="bulk-search-line-count">${hotfixCount} of ${item.versions.length} with hotfixes</span>`);
     }
 
+    // When checking one release line, it's the only line, and the column
+    // header already names it.
+
+    var lineNameHTML = (fixStatus && fixStatus.prefix) ? '' : `<span class="bulk-search-line-name">${item.line}</span>`;
+
     return `
       <div class="bulk-search-line">
-        <span class="bulk-search-line-name">${item.line}</span>
+        ${lineNameHTML}
         <span class="bulk-search-squares">${squaresHTML}</span>
         <span class="bulk-search-line-summary">${summary.join(' ')}</span>
       </div>
@@ -1418,6 +1423,27 @@ function getBulkSearchRequestFromHash(): BulkSearchRequest | null {
   };
 }
 
+// Prints only the bulk search results (the summary of tokens and the table),
+// leaving out the input fields and the rest of the page.
+function printBulkSearchResults() {
+  var ancestors: HTMLElement[] = [];
+
+  for (var node = document.getElementById('bulk-search-results'); node && node.parentElement; node = node.parentElement) {
+    ancestors.push(node.parentElement);
+  }
+
+  var cleanup = function() {
+    document.body.classList.remove('bulk-search-printing');
+    ancestors.forEach(ancestor => ancestor.classList.remove('bulk-search-print-ancestor'));
+    window.removeEventListener('afterprint', cleanup);
+  };
+
+  ancestors.forEach(ancestor => ancestor.classList.add('bulk-search-print-ancestor'));
+  document.body.classList.add('bulk-search-printing');
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+}
+
 function generateBulkSearchContentArea(request: BulkSearchRequest | null): HTMLDivElement {
   var projectVersions: Record<string, string> = {};
   var lineVersions: Record<string, string[]> = {};
@@ -1718,6 +1744,7 @@ function generateBulkSearchContentArea(request: BulkSearchRequest | null): HTMLD
     }
 
     bulkSearchResults.innerHTML = `
+      <div class="bulk-search-print"><a href="#" class="bulk-search-print-link">Print results</a></div>
       ${hotfixTokensHTML}
       ${getBulkSearchLegendHTML()}
       <table class="bulk-search-table">
@@ -1734,6 +1761,13 @@ function generateBulkSearchContentArea(request: BulkSearchRequest | null): HTMLD
         </tbody>
       </table>
     `;
+
+    var printLink = <HTMLAnchorElement> bulkSearchResults.querySelector('.bulk-search-print-link');
+
+    printLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      printBulkSearchResults();
+    });
 
     removeSpinner();
   });
